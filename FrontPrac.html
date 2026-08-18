@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BASIC/DEPT®</title>
+
+<style>
+  /* 1. RESET */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: #fff;
+    padding: 8px;          /* thin white gap around the dark box */
+  }
+
+  /* 2. PAGE CONTAINER */
+  .page {
+    position: relative;    /* so nav can sit on top of hero */
+    background: #111;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  /* 3. NAVBAR */
+  .nav {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 40px;
+  }
+
+  .logo {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+  }
+  .logo sup { font-size: 9px; top: -6px; }
+
+  .nav-links { display: flex; gap: 40px;  }
+
+  .nav-links a {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+  }
+  
+  .menu-dots {
+    color: #fff;
+    font-size: 26px;
+    line-height: 0.5;
+    background: none;
+    border: none;
+  }
+
+  /* 4. HERO */
+  .hero {
+    position: relative;
+    height: 100vh;
+    background: #111;
+    overflow: hidden;
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   /* fills the box without squashing the photo */
+    display: block;      /* removes the small gap under inline images */
+  }
+
+  /* 5. MOBILE */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav { padding: 24px; }
+    .hero { height: 80vh; }
+  }
+ /* 6. INTRO SECTION */
+  .intro {
+    background: #f2f2f2;
+    padding: 80px 40px 0;
+  }
+
+  .intro-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .intro-text {
+    max-width: 520px;
+    color: #111;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.5px;
+  }
+
+  .intro-text sup { font-size: 14px; }
+
+  /* pill button */
+  .btn {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 10px 22px;
+    border: 1px solid #111;
+    border-radius: 999px;
+    color: #111;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .btn:hover {
+    background: #111;
+    color: #fff;
+  }
+
+  /* giant B/D® mark */
+  .mark {
+    display: flex;
+    align-items: center;
+    gap: 0.04em;
+    flex-shrink: 0;
+    color: #111;
+    font-size: clamp(56px, 11vw, 150px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .mark .reg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+    border: 0.08em solid #111;
+    border-radius: 50%;
+    letter-spacing: 0;
+  }
+
+  /* work cards */
+  .work-row {
+    display: flex;
+    gap: 14px;
+    margin-top: 90px;
+    padding-bottom: 100px;
+  }
+
+  .work-card {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .work-card img {
+    width: 100%;
+    height: 470px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .work-card h3 {
+    margin-top: 22px;
+    color: #111;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .work-card p {
+    max-width: 230px;
+    margin-top: 10px;
+    color: #333;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+   /* 7. FEATURED ENGAGEMENTS */
+  .featured {
+    background: #f2f2f2;
+    padding: 0 40px 100px;
+  }
+
+  /* the counter bar at the top */
+  .counter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid #c9c9c9;
+    color: #111;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .counter .mid {
+    flex: 1;                /* pushes the dot to the far right */
+    margin-left: 30%;       /* sits /05 about a third across */
+  }
+
+  .counter .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #111;
+  }
+
+  .featured h2 {
+    margin-top: 90px;
+    color: #111;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+
+  /* the three columns */
+  .clients {
+    display: flex;
+    gap: 60px;
+    margin-top: 110px;
+  }
+
+  .client {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .client .logo-name {
+    color: #111;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  /* the short dash under each logo */
+  .client .rule {
+    width: 20px;
+    height: 2px;
+    margin-top: 22px;
+    background: #111;
+  }
+
+  .client h4 {
+    margin-top: 60px;
+    color: #111;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .client p {
+    margin-top: 14px;
+    color: #333;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .client p a {
+    color: #333;
+  }
+
+  @media (max-width: 900px) {
+    .featured { padding: 0 24px 60px; }
+    .featured h2 { margin-top: 50px; font-size: 28px; }
+    .clients { flex-direction: column; gap: 50px; margin-top: 60px; }
+    .client h4 { margin-top: 30px; }
+  }
+  /* mobile */
+  @media (max-width: 900px) {
+    .intro { padding: 50px 24px 0; }
+    .intro-top { flex-direction: column; }
+    .intro-text { font-size: 22px; }
+    .work-row { flex-direction: column; gap: 40px; }
+    .work-card img { height: 300px; }
+  }
+  /* 8. CULTURE SECTION */
+  .culture {
+    background: #1c1a19;
+    padding: 110px 40px;
+    display: flex;
+    align-items: flex-start;
+    gap: 60px;
+  }
+
+  .culture-left { flex: 1; min-width: 0; }
+
+  .culture h2 {
+    color: #f3c9c4;
+    font-size: clamp(28px, 3.2vw, 46px);   /* was 4.6vw / 62px */
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.5px;
+  }
+
+  .culture h2 .dot-lg {
+    display: inline-block;
+    width: 0.62em;
+    height: 0.62em;
+    margin-right: 0.22em;
+    border-radius: 50%;
+    background: #f3c9c4;
+    vertical-align: -0.02em;
+  }
+
+  .culture-right { flex: 1.15; min-width: 0; }
+
+  .culture .caption {
+    margin-top: 26px;
+    color: #f3c9c4;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  .culture .caption b { font-weight: 700; }
+
+  /* pill button, pink outline version */
+  .btn-light {
+    display: inline-block;
+    margin-top: 60px;
+    padding: 9px 20px;
+    border: 1px solid #f3c9c4;
+    border-radius: 999px;
+    color: #f3c9c4;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .btn-light:hover {
+    background: #f3c9c4;
+    color: #1c1a19;
+  }
+
+  .culture-right { flex: 1; min-width: 0; }
+
+  .culture-right img {
+    width: 100%;
+    height: 620px;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (max-width: 900px) {
+    .culture {
+      flex-direction: column;
+      padding: 60px 24px;
+      gap: 40px;
+    }
+    .culture-right img { height: 360px; }
+    .btn-light { margin-top: 36px; }
+  }
+  /* 9. FEATURED NEWS */
+  .news {
+    background: #f2f2f2;
+    padding: 100px 40px;
+  }
+
+  .news-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 70px;
+  }
+
+  .news-head h2 {
+    color: #111;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+
+  /* one news row */
+  .news-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    padding-top: 26px;
+    border-top: 1px solid #c9c9c9;
+    margin-bottom: 40px;
+    text-decoration: none;
+  }
+
+  .news-item img {
+    width: 250px;
+    height: 160px;
+    object-fit: cover;
+    flex-shrink: 0;      /* keeps the thumbnail from squeezing */
+    display: block;
+  }
+
+  .news-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .news-body h3 {
+    color: #111;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.2px;
+  }
+
+  .news-meta {
+    margin-top: 26px;
+    color: #555;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .news-meta b {
+    color: #111;
+    font-weight: 700;
+    margin-right: 8px;
+  }
+
+  .news-arrow {
+    color: #111;
+    font-size: 22px;
+    flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+
+  .news-item:hover .news-arrow {
+    transform: translateX(6px);
+  }
+
+  @media (max-width: 900px) {
+    .news { padding: 60px 24px; }
+    .news-head { flex-direction: column; margin-bottom: 40px; }
+    .news-head h2 { font-size: 28px; }
+    .news-item { flex-wrap: wrap; gap: 20px; }
+    .news-item img { width: 140px; height: 100px; }
+    .news-body h3 { font-size: 17px; }
+  }
+  /* 10. FOOTER */
+  .footer {
+    background: #1c1a19;
+    padding: 90px 40px 40px;
+  }
+
+  .footer-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 60px;
+    padding-bottom: 130px;
+  }
+
+  .footer-mark {
+    flex: 1;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  .footer-mark sup { font-size: 9px; top: -5px; }
+
+  .footer-note {
+    flex: 1.4;
+    color: #fff;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.3px;
+  }
+
+  .footer-note a {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  /* the bottom row of dot links */
+  .footer-links {
+    display: flex;
+    gap: 60px;
+  }
+
+  .footer-links a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    text-decoration: none;
+    opacity: 0.9;
+    transition: opacity 0.3s;
+  }
+
+  .footer-links a:hover { opacity: 0.5; }
+
+  /* small dot before each label */
+  .footer-links a::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff;
+    flex-shrink: 0;
+  }
+
+  /* pushes the first link away from the rest */
+  .footer-links .spacer { flex: 1; }
+
+  @media (max-width: 900px) {
+    .footer { padding: 50px 24px 30px; }
+    .footer-top { flex-direction: column; gap: 30px; padding-bottom: 60px; }
+    .footer-note { font-size: 17px; }
+    .footer-links { flex-direction: column; gap: 18px; }
+    .footer-links .spacer { display: none; }
+  }
+</style>
+</head>
+
+<body>
+  <div class="page">
+
+    <header class="nav">
+      <a href="#" class="logo">BASIC/DEPT<sup>®</sup></a>
+
+      <ul class="nav-links">
+        <li><a href="#">WORK</a></li>
+        <li><a href="#">ABOUT</a></li>
+        <li><a href="#">NEWS</a></li>
+        <li><a href="#">THINKING</a></li>
+        <li><a href="#">PLEDGE</a></li>
+        <li><a href="#">CAREERS</a></li>
+        <li><a href="#">CONTACT</a></li>
+      </ul>
+
+      <button class="menu-dots">•••</button>
+    </header>
+
+    <section class="hero">
+      <img class="hero-img" src="https://img.magnific.com/premium-photo/gravel-black-bicycle-shot-from-bottom-front-wheel-black-background_141856-1835.jpg?semt=ais_hybrid&w=740&q=80" alt="">
+    </section>
+<section class="intro">  
+
+      <div class="intro-top">
+        <div>
+          <p class="intro-text">
+            BASIC/DEPT<sup>®</sup> is a global branding and digital design
+            agency building products, services, and eCommerce experiences
+            that turn cultural values into company value.
+          </p>
+          <a href="#" class="btn">SEE THE WORK</a>
+        </div>
+
+
+        <div class="mark">
+          B/D<span class="reg">R</span>
+        </div>
+      </div>
+
+      <div class="work-row">
+        <div class="work-card">
+          <img src="https://bekkcjkhrsfqwznxidkg.supabase.co/storage/v1/object/public/blog-images/10212-46e59976-c5a3-43b5-994d-95c4a01c279c-355678a026df831e3756fcb28450ea15.jpg" alt="">
+          <h3>PATAGONIA</h3>
+          <p>An eCommerce experience driven by Patagonia's brand mission</p>
+        </div>
+
+        <div class="work-card">
+          <img src="https://allthingstennis.co.uk/cdn/shop/files/WilsonTournamentV27_ShortsMen_sClassicNavy5.png?v=1773871607&width=2048" alt="">
+          <h3>WILSON</h3>
+          <p>A century-old sports brand finding its place in culture</p>
+        </div>
+
+        <div class="work-card">
+          <img src="https://m-cdn.phonearena.com/images/article/156238-wide-two_1200/iPad-Air-M2-2024-battery-and-charging.jpg" alt="">
+          <h3>GOOGLE STORE</h3>
+          <p>An eCommerce experience helping Google bring its hardware to people across the globe</p>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+  <section>
+    <section class="featured">
+
+      <div class="counter">
+        <span>01</span>
+        <span class="mid">/05</span>
+        <span class="dot"></span>
+      </div>
+
+      <h2>FEATURED<br>ENGAGEMENTS</h2>
+
+      <div class="clients">
+
+        <div class="client">
+          <div class="logo-name">Google</div>
+          <div class="rule"></div>
+          <h4>GOOGLE</h4>
+          <p>Our embedded partnership with Google is as deep as it gets.
+          We're the lead creative agency for Google Store and provide
+          strategy, design, and prototyping to other divisions.
+          Learn more about our partnership <a href="#">here</a>.</p>
+        </div>
+        
+        <div class="client">
+          <div class="logo-name">KFC</div>
+          <div class="rule"></div>
+          <h4>KFC</h4>
+          <p>An award-winning global, digital transformation engagement
+          spanning eCommerce, mobile app, and new drive thru experiences.
+          Bringing KFC's brand story to life while making it easier for
+          customers to buy chicken. Learn more about our partnership
+          <a href="#">here</a>.</p>
+        </div>
+
+        <div class="client">
+          <div class="logo-name">Wilson</div>
+          <div class="rule"></div>
+          <h4>WILSON</h4>
+          <p>A reimagining of Wilson's brand visual identity, and brand
+          campaign, to support a new product drop and the launch of the
+          first brick and mortar retail location in the brand's 108-year
+          history. Read our full case study <a href="#">here</a>.</p>
+        </div>
+
+      </div>
+
+    </section>
+    <section class="culture">
+
+      <div class="culture-left">
+        <h2>
+          <span class="white">BASIC/DEPT®<br>HELPS<br>BRANDS</span><br>
+          <span class="dot-lg"></span>CONNECT<br>W/ CULTURE
+        </h2>
+
+        <p class="caption">ADWEEK <b>(AGENCY SPOTLIGHT)</b></p>
+
+        <a href="#" class="btn-light">ABOUT US</a>
+      </div>
+
+      <div class="culture-right">
+        <img src="https://media.gq.com/photos/618d556416d317dbdd5f613f/master/w_1600%2Cc_limit/tom-holland-gq-cover-men-of-the-year-2021.jpg" alt="">
+      </div>
+
+    </section>
+    <section class="news">
+
+      <div class="news-head">
+        <h2>FEATURED<br>NEWS</h2>
+        <a href="#" class="btn">VIEW ALL</a>
+      </div>
+
+      <a href="#" class="news-item">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpFRLDfp6jEoBIBrvNY2KPOaD5s-k33Y3lsfWXvFlr7A&s=10" alt="">
+        <div class="news-body">
+          <h3>BASIC® earns 12 nominations in 26th annual Webby Awards</h3>
+          <p class="news-meta"><b>AWARDS</b>04.06.22</p>
+        </div>
+        <span class="news-arrow">&rarr;</span>
+      </a>
+
+      <a href="#" class="news-item">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReOVUs0DbnNnJCJatgHGuhCUyZgqq8_caxrV8a5tUuqg&s=10" alt="">
+        <div class="news-body">
+          <h3>Environmental impact at the inaugural Anthem Awards</h3>
+          <p class="news-meta"><b>AWARDS</b>02.25.22</p>
+        </div>
+        <span class="news-arrow">&rarr;</span>
+      </a>
+
+      <a href="#" class="news-item">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpzI7Rc9tY4geAk-1uxzzMncoZqMykTYY-h-K49-VFM-EeMahoqN2i2QAK&s=10" alt="">
+        <div class="news-body">
+          <h3>Cowboy and BASIC® recognized across 8 categories</h3>
+          <p class="news-meta"><b>AWARDS</b>12.07.21</p>
+        </div>
+        <span class="news-arrow">&rarr;</span>
+      </a>
+
+      <a href="#" class="news-item">
+        <img src="https://www.shutterstock.com/image-photo/washington-usa-june-01-2022-260nw-2176284553.jpg" alt="">
+        <div class="news-body">
+          <h3>Fast Co.: BASIC® and KFC team up for a digital overhaul</h3>
+          <p class="news-meta"><b>PRESS</b>11.30.21</p>
+        </div>
+        <span class="news-arrow">&rarr;</span>
+      </a>
+
+    </section>
+    <footer class="footer">
+
+      <div class="footer-top">
+        <div class="footer-mark">B/D<sup>®</sup></div>
+
+        <p class="footer-note">
+          We collaborate with ambitious brands and people. Let's build.<br>
+          <a href="mailto:biz@basicagency.com">biz@basicagency.com</a>
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#">STAY IN THE KNOW</a>
+        <span class="spacer"></span>
+        <a href="#">SOCIAL</a>
+        <a href="#">INITIATIVES</a>
+        <a href="#">OFFICES</a>
+      </div>
+
+    </footer>
+</body>
+</html>
